@@ -106,11 +106,18 @@ if [[ -z "$WARP_HONOR_PS1" ]]; then
 fi
 #
 # >>> zsh auto completion
+{{ if eq .chezmoi.os "darwin" -}}
+export BREW_HOME="${BREW_HOME:-${HOMEBREW_PREFIX:-{{ if eq .chezmoi.arch "arm64" }}/opt/homebrew{{ else }}/usr/local{{ end }}}}"
+if [[ -d "$BREW_HOME/share/zsh/site-functions" ]]; then
+  fpath+=("$BREW_HOME/share/zsh/site-functions")
+fi
+{{ else -}}
 autoload -Uz compinit
 for dump in ~/.zcompdump(N.mh+24); do # won't rebuild in 24 hours
   compinit -C -d ~/.zcompdump
   break
 done || compinit -C -d ~/.zcompdump
+{{ end -}}
 # <<< zsh auto completion
 #
 # >>> fzf
@@ -130,8 +137,7 @@ typeset -U path # deduplication
 # >>> homebrew
 # export HOMEBREW_CORE_GIT_REMOTE=https://mirrors.ustc.edu.cn/homebrew-core.git
 # export HOMEBREW_BOTTLE_DOMAIN=https://mirrors.ustc.edu.cn/homebrew-bottles
-# export HOMEBREW_CLEANUP_MAX_AGE_DAYS=0
-# export BREW_HOME="/opt/homebrew"
+export HOMEBREW_CLEANUP_MAX_AGE_DAYS=0
 # <<< homebrew
 #
 # >>> PATH (GNU tools via brew, custom bins)
@@ -157,8 +163,10 @@ path=(
 # <<< PATH
 #
 # >>> autocompletion
-autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /opt/homebrew/bin/mc mc
+if [[ -x "$BREW_HOME/bin/mc" ]]; then
+  autoload -U +X bashcompinit && bashcompinit
+  complete -o nospace -C "$BREW_HOME/bin/mc" mc
+fi
 # <<< autocompletion
 #
 # >>> tsh (1password-cli required)
