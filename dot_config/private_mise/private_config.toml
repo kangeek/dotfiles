@@ -1,8 +1,6 @@
 # global tool versions go here
 # you can set these with `mise use -g`
 [tools]
-node = "lts"
-# go = "latest"
 # jsonnet-bundler = "latest"
 
 # https://mise.jdx.dev/configuration/settings.html
@@ -13,5 +11,4 @@ trusted_config_paths = [
   '/home/kang',
 ] # trusted paths for config files
 idiomatic_version_file_enable_tools = ["node"]
-experimental = true
 

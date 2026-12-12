@@ -1,0 +1,4 @@
+# Default PyPI mirror for all uv commands (uv sync, lock, run, add, and uv pip).
+[[index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+default = true
